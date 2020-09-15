@@ -48,6 +48,7 @@ task shadedJar(type: Jar) {
 }
 
 task runShadedJar(type: JavaExec) {
+    dependsOn('clean', 'shadedJar')
     group = "application"
     description = "Runs shaded application jar"
     main = "-jar"
@@ -65,6 +66,7 @@ task rtDepsOnlyJar(type: Jar) {
 }
 
 task runWithDepsJar(type: JavaExec) {
+    dependsOn('clean', 'jar', 'rtDepsOnlyJar')
     group = "application"
     description = "Runs application + dependencies jar"
     classpath rtDepsOnlyJar.archiveFile.get(), jar.archiveFile.get()
